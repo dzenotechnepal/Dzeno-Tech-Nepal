@@ -16,9 +16,14 @@ const links = [
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [progress, setProgress] = useState(0);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 24);
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      setProgress(max > 0 ? Math.min(1, window.scrollY / max) : 0);
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -28,23 +33,39 @@ export function Navbar() {
     <header
       className={cn(
         "fixed inset-x-0 top-0 z-50 transition-all duration-500",
-        scrolled ? "glass-panel border-b" : "border-b border-transparent",
+        scrolled
+          ? "glass-panel border-b shadow-[0_10px_40px_-20px_rgb(0_0_0/0.6)]"
+          : "border-b border-transparent",
       )}
     >
+      <div
+        className="absolute inset-x-0 bottom-0 h-px origin-left bg-gradient-accent"
+        style={{ transform: `scaleX(${progress})` }}
+        aria-hidden="true"
+      />
       <nav className="container-x flex h-16 items-center justify-between md:h-20">
         <Link to="/" className="flex items-center gap-2.5" onClick={() => setOpen(false)}>
-          <img src={logo} alt="Dzeno Tech logo" width={36} height={36} className="h-12 w-36" />
+          <img
+            src={logo}
+            alt="Dzeno Tech logo"
+            width={681}
+            height={214}
+            className="h-11 w-auto transition-transform duration-500 hover:scale-[1.03] md:h-12"
+          />
         </Link>
 
-        <ul className="hidden items-center gap-1 lg:flex">
+        <ul className="glass-panel hidden items-center gap-1 rounded-full p-1 lg:flex">
           {links.map((l) => (
             <li key={l.to}>
               <Link
                 to={l.to}
                 activeOptions={{ exact: l.to === "/" }}
-                activeProps={{ className: "text-foreground" }}
-                inactiveProps={{ className: "text-muted-foreground" }}
-                className="rounded-full px-3.5 py-2 text-sm transition-colors hover:text-foreground"
+                activeProps={{
+                  className:
+                    "bg-primary/15 text-foreground shadow-[inset_0_0_0_1px_color-mix(in_oklab,var(--cyan)_30%,transparent)]",
+                }}
+                inactiveProps={{ className: "text-muted-foreground hover:bg-accent/60" }}
+                className="block rounded-full px-4 py-2 text-sm transition-all duration-300 hover:text-foreground"
               >
                 {l.label}
               </Link>
@@ -55,7 +76,7 @@ export function Navbar() {
         <div className="flex items-center gap-2">
           <Link
             to="/contact"
-            className="group hidden items-center gap-2 rounded-full bg-gradient-accent px-5 py-2.5 text-sm font-medium text-primary-foreground transition-transform duration-300 hover:scale-[1.03] sm:inline-flex"
+            className="btn-primary group hidden items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold sm:inline-flex"
           >
             Let's Talk
             <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
@@ -65,7 +86,7 @@ export function Navbar() {
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             onClick={() => setOpen((v) => !v)}
-            className="inline-flex size-10 items-center justify-center rounded-full border border-border text-foreground lg:hidden"
+            className="btn-ghost inline-flex size-10 items-center justify-center rounded-full text-foreground lg:hidden"
           >
             {open ? <X className="size-5" /> : <Menu className="size-5" />}
           </button>
@@ -73,7 +94,7 @@ export function Navbar() {
       </nav>
 
       {open && (
-        <div className="glass-panel border-t lg:hidden">
+        <div className="border-t border-border bg-background/95 backdrop-blur-xl lg:hidden animate-in fade-in slide-in-from-top-2 duration-300">
           <ul className="container-x flex flex-col py-4">
             {links.map((l) => (
               <li key={l.to}>
@@ -81,9 +102,9 @@ export function Navbar() {
                   to={l.to}
                   onClick={() => setOpen(false)}
                   activeOptions={{ exact: l.to === "/" }}
-                  activeProps={{ className: "text-foreground" }}
+                  activeProps={{ className: "text-cyan" }}
                   inactiveProps={{ className: "text-muted-foreground" }}
-                  className="block py-3 text-lg tracking-tight"
+                  className="block py-3 text-lg tracking-tight transition-colors hover:text-foreground"
                 >
                   {l.label}
                 </Link>
@@ -93,7 +114,7 @@ export function Navbar() {
               <Link
                 to="/contact"
                 onClick={() => setOpen(false)}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-accent px-5 py-3 text-sm font-medium text-primary-foreground"
+                className="btn-primary inline-flex w-full items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold"
               >
                 Let's Talk <ArrowRight className="size-4" />
               </Link>

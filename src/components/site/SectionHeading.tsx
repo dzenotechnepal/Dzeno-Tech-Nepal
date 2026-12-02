@@ -1,22 +1,28 @@
 import { Reveal } from "./Reveal";
+import { cn } from "@/lib/utils";
 
 export function SectionHeading({
   eyebrow,
   title,
   description,
+  align = "left",
 }: {
   eyebrow?: string;
   title: string;
   description?: string;
+  align?: "left" | "center";
 }) {
   return (
-    <div className="max-w-3xl">
+    <div className={cn("max-w-3xl", align === "center" && "mx-auto text-center")}>
       {eyebrow && (
         <Reveal>
-          <p className="text-xs uppercase tracking-[0.3em] text-muted-foreground">{eyebrow}</p>
+          <p className="eyebrow">
+            <span className="h-px w-8 bg-gradient-accent" aria-hidden="true" />
+            {eyebrow}
+          </p>
         </Reveal>
       )}
-      <Reveal delay={80}>
+      <Reveal delay={80} variant="blur">
         <h2 className="mt-5 text-3xl font-semibold leading-[1.1] sm:text-4xl md:text-5xl">
           {title}
         </h2>
