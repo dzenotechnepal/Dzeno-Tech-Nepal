@@ -12,25 +12,18 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AdminRouteImport } from './routes/admin'
-import { Route as CareersRouteImport } from './routes/careers'
+import { Route as CaseStudiesRouteImport } from './routes/case-studies'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as EngagementModelsRouteImport } from './routes/engagement-models'
+import { Route as IndustriesRouteImport } from './routes/industries'
 import { Route as PrivacyRouteImport } from './routes/privacy'
-import { Route as ServicesRouteImport } from './routes/services'
 import { Route as TeamRouteImport } from './routes/team'
 import { Route as TermsRouteImport } from './routes/terms'
-import { Route as AdminIndexRouteImport } from './routes/admin.index'
-import { Route as AdminAnalyticsRouteImport } from './routes/admin.analytics'
-import { Route as AdminCareersRouteImport } from './routes/admin.careers'
-import { Route as AdminClientsRouteImport } from './routes/admin.clients'
-import { Route as AdminContactsRouteImport } from './routes/admin.contacts'
-import { Route as AdminHrRouteImport } from './routes/admin.hr'
-import { Route as AdminLoginRouteImport } from './routes/admin.login'
-import { Route as AdminProjectsRouteImport } from './routes/admin.projects'
-import { Route as AdminRolesRouteImport } from './routes/admin.roles'
-import { Route as AdminSettingsRouteImport } from './routes/admin.settings'
-import { Route as AdminTrainingRouteImport } from './routes/admin.training'
-import { Route as AdminUsersRouteImport } from './routes/admin.users'
+import { Route as AdminSplatRouteImport } from './routes/admin.$'
+import { Route as CareersIndexRouteImport } from './routes/careers.index'
 import { Route as CareersApplyRouteImport } from './routes/careers.apply'
+import { Route as ServicesIndexRouteImport } from './routes/services.index'
+import { Route as ServicesSlugRouteImport } from './routes/services.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -47,9 +40,9 @@ const AdminRoute = AdminRouteImport.update({
   path: '/admin',
   getParentRoute: () => rootRouteImport,
 } as any)
-const CareersRoute = CareersRouteImport.update({
-  id: '/careers',
-  path: '/careers',
+const CaseStudiesRoute = CaseStudiesRouteImport.update({
+  id: '/case-studies',
+  path: '/case-studies',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContactRoute = ContactRouteImport.update({
@@ -57,14 +50,19 @@ const ContactRoute = ContactRouteImport.update({
   path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EngagementModelsRoute = EngagementModelsRouteImport.update({
+  id: '/engagement-models',
+  path: '/engagement-models',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const IndustriesRoute = IndustriesRouteImport.update({
+  id: '/industries',
+  path: '/industries',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PrivacyRoute = PrivacyRouteImport.update({
   id: '/privacy',
   path: '/privacy',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ServicesRoute = ServicesRouteImport.update({
-  id: '/services',
-  path: '/services',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TeamRoute = TeamRouteImport.update({
@@ -77,143 +75,83 @@ const TermsRoute = TermsRouteImport.update({
   path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AdminIndexRoute = AdminIndexRouteImport.update({
-  id: '/',
-  path: '/',
+const AdminSplatRoute = AdminSplatRouteImport.update({
+  id: '/$',
+  path: '/$',
   getParentRoute: () => AdminRoute,
 } as any)
-const AdminAnalyticsRoute = AdminAnalyticsRouteImport.update({
-  id: '/analytics',
-  path: '/analytics',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminCareersRoute = AdminCareersRouteImport.update({
-  id: '/careers',
-  path: '/careers',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminClientsRoute = AdminClientsRouteImport.update({
-  id: '/clients',
-  path: '/clients',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminContactsRoute = AdminContactsRouteImport.update({
-  id: '/contacts',
-  path: '/contacts',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminHrRoute = AdminHrRouteImport.update({
-  id: '/hr',
-  path: '/hr',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminLoginRoute = AdminLoginRouteImport.update({
-  id: '/login',
-  path: '/login',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminProjectsRoute = AdminProjectsRouteImport.update({
-  id: '/projects',
-  path: '/projects',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminRolesRoute = AdminRolesRouteImport.update({
-  id: '/roles',
-  path: '/roles',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminSettingsRoute = AdminSettingsRouteImport.update({
-  id: '/settings',
-  path: '/settings',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminTrainingRoute = AdminTrainingRouteImport.update({
-  id: '/training',
-  path: '/training',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminUsersRoute = AdminUsersRouteImport.update({
-  id: '/users',
-  path: '/users',
-  getParentRoute: () => AdminRoute,
+const CareersIndexRoute = CareersIndexRouteImport.update({
+  id: '/careers/',
+  path: '/careers/',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const CareersApplyRoute = CareersApplyRouteImport.update({
-  id: '/apply',
-  path: '/apply',
-  getParentRoute: () => CareersRoute,
+  id: '/careers/apply',
+  path: '/careers/apply',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicesIndexRoute = ServicesIndexRouteImport.update({
+  id: '/services/',
+  path: '/services/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicesSlugRoute = ServicesSlugRouteImport.update({
+  id: '/services/$slug',
+  path: '/services/$slug',
+  getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/admin': typeof AdminRouteWithChildren
-  '/careers': typeof CareersRouteWithChildren
+  '/case-studies': typeof CaseStudiesRoute
   '/contact': typeof ContactRoute
+  '/engagement-models': typeof EngagementModelsRoute
+  '/industries': typeof IndustriesRoute
   '/privacy': typeof PrivacyRoute
-  '/services': typeof ServicesRoute
   '/team': typeof TeamRoute
   '/terms': typeof TermsRoute
-  '/admin/analytics': typeof AdminAnalyticsRoute
-  '/admin/careers': typeof AdminCareersRoute
-  '/admin/clients': typeof AdminClientsRoute
-  '/admin/contacts': typeof AdminContactsRoute
-  '/admin/hr': typeof AdminHrRoute
-  '/admin/login': typeof AdminLoginRoute
-  '/admin/projects': typeof AdminProjectsRoute
-  '/admin/roles': typeof AdminRolesRoute
-  '/admin/settings': typeof AdminSettingsRoute
-  '/admin/training': typeof AdminTrainingRoute
-  '/admin/users': typeof AdminUsersRoute
+  '/admin/$': typeof AdminSplatRoute
   '/careers/apply': typeof CareersApplyRoute
-  '/admin/': typeof AdminIndexRoute
+  '/services/$slug': typeof ServicesSlugRoute
+  '/careers/': typeof CareersIndexRoute
+  '/services/': typeof ServicesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
-  '/careers': typeof CareersRouteWithChildren
+  '/admin': typeof AdminRouteWithChildren
+  '/case-studies': typeof CaseStudiesRoute
   '/contact': typeof ContactRoute
+  '/engagement-models': typeof EngagementModelsRoute
+  '/industries': typeof IndustriesRoute
   '/privacy': typeof PrivacyRoute
-  '/services': typeof ServicesRoute
   '/team': typeof TeamRoute
   '/terms': typeof TermsRoute
-  '/admin/analytics': typeof AdminAnalyticsRoute
-  '/admin/careers': typeof AdminCareersRoute
-  '/admin/clients': typeof AdminClientsRoute
-  '/admin/contacts': typeof AdminContactsRoute
-  '/admin/hr': typeof AdminHrRoute
-  '/admin/login': typeof AdminLoginRoute
-  '/admin/projects': typeof AdminProjectsRoute
-  '/admin/roles': typeof AdminRolesRoute
-  '/admin/settings': typeof AdminSettingsRoute
-  '/admin/training': typeof AdminTrainingRoute
-  '/admin/users': typeof AdminUsersRoute
+  '/admin/$': typeof AdminSplatRoute
   '/careers/apply': typeof CareersApplyRoute
-  '/admin': typeof AdminIndexRoute
+  '/services/$slug': typeof ServicesSlugRoute
+  '/careers': typeof CareersIndexRoute
+  '/services': typeof ServicesIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/admin': typeof AdminRouteWithChildren
-  '/careers': typeof CareersRouteWithChildren
+  '/case-studies': typeof CaseStudiesRoute
   '/contact': typeof ContactRoute
+  '/engagement-models': typeof EngagementModelsRoute
+  '/industries': typeof IndustriesRoute
   '/privacy': typeof PrivacyRoute
-  '/services': typeof ServicesRoute
   '/team': typeof TeamRoute
   '/terms': typeof TermsRoute
-  '/admin/analytics': typeof AdminAnalyticsRoute
-  '/admin/careers': typeof AdminCareersRoute
-  '/admin/clients': typeof AdminClientsRoute
-  '/admin/contacts': typeof AdminContactsRoute
-  '/admin/hr': typeof AdminHrRoute
-  '/admin/login': typeof AdminLoginRoute
-  '/admin/projects': typeof AdminProjectsRoute
-  '/admin/roles': typeof AdminRolesRoute
-  '/admin/settings': typeof AdminSettingsRoute
-  '/admin/training': typeof AdminTrainingRoute
-  '/admin/users': typeof AdminUsersRoute
+  '/admin/$': typeof AdminSplatRoute
   '/careers/apply': typeof CareersApplyRoute
-  '/admin/': typeof AdminIndexRoute
+  '/services/$slug': typeof ServicesSlugRoute
+  '/careers/': typeof CareersIndexRoute
+  '/services/': typeof ServicesIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -221,84 +159,69 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/admin'
-    | '/careers'
+    | '/case-studies'
     | '/contact'
+    | '/engagement-models'
+    | '/industries'
     | '/privacy'
-    | '/services'
     | '/team'
     | '/terms'
-    | '/admin/analytics'
-    | '/admin/careers'
-    | '/admin/clients'
-    | '/admin/contacts'
-    | '/admin/hr'
-    | '/admin/login'
-    | '/admin/projects'
-    | '/admin/roles'
-    | '/admin/settings'
-    | '/admin/training'
-    | '/admin/users'
+    | '/admin/$'
     | '/careers/apply'
-    | '/admin/'
+    | '/services/$slug'
+    | '/careers/'
+    | '/services/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/about'
-    | '/careers'
+    | '/admin'
+    | '/case-studies'
     | '/contact'
+    | '/engagement-models'
+    | '/industries'
     | '/privacy'
-    | '/services'
     | '/team'
     | '/terms'
-    | '/admin/analytics'
-    | '/admin/careers'
-    | '/admin/clients'
-    | '/admin/contacts'
-    | '/admin/hr'
-    | '/admin/login'
-    | '/admin/projects'
-    | '/admin/roles'
-    | '/admin/settings'
-    | '/admin/training'
-    | '/admin/users'
+    | '/admin/$'
     | '/careers/apply'
-    | '/admin'
+    | '/services/$slug'
+    | '/careers'
+    | '/services'
   id:
     | '__root__'
     | '/'
     | '/about'
     | '/admin'
-    | '/careers'
+    | '/case-studies'
     | '/contact'
+    | '/engagement-models'
+    | '/industries'
     | '/privacy'
-    | '/services'
     | '/team'
     | '/terms'
-    | '/admin/analytics'
-    | '/admin/careers'
-    | '/admin/clients'
-    | '/admin/contacts'
-    | '/admin/hr'
-    | '/admin/login'
-    | '/admin/projects'
-    | '/admin/roles'
-    | '/admin/settings'
-    | '/admin/training'
-    | '/admin/users'
+    | '/admin/$'
     | '/careers/apply'
-    | '/admin/'
+    | '/services/$slug'
+    | '/careers/'
+    | '/services/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   AdminRoute: typeof AdminRouteWithChildren
-  CareersRoute: typeof CareersRouteWithChildren
+  CaseStudiesRoute: typeof CaseStudiesRoute
   ContactRoute: typeof ContactRoute
+  EngagementModelsRoute: typeof EngagementModelsRoute
+  IndustriesRoute: typeof IndustriesRoute
   PrivacyRoute: typeof PrivacyRoute
-  ServicesRoute: typeof ServicesRoute
   TeamRoute: typeof TeamRoute
   TermsRoute: typeof TermsRoute
+  CareersApplyRoute: typeof CareersApplyRoute
+  ServicesSlugRoute: typeof ServicesSlugRoute
+  CareersIndexRoute: typeof CareersIndexRoute
+  ServicesIndexRoute: typeof ServicesIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -324,11 +247,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/careers': {
-      id: '/careers'
-      path: '/careers'
-      fullPath: '/careers'
-      preLoaderRoute: typeof CareersRouteImport
+    '/case-studies': {
+      id: '/case-studies'
+      path: '/case-studies'
+      fullPath: '/case-studies'
+      preLoaderRoute: typeof CaseStudiesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contact': {
@@ -338,18 +261,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/engagement-models': {
+      id: '/engagement-models'
+      path: '/engagement-models'
+      fullPath: '/engagement-models'
+      preLoaderRoute: typeof EngagementModelsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/industries': {
+      id: '/industries'
+      path: '/industries'
+      fullPath: '/industries'
+      preLoaderRoute: typeof IndustriesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/privacy': {
       id: '/privacy'
       path: '/privacy'
       fullPath: '/privacy'
       preLoaderRoute: typeof PrivacyRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/services': {
-      id: '/services'
-      path: '/services'
-      fullPath: '/services'
-      preLoaderRoute: typeof ServicesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/team': {
@@ -366,153 +296,69 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/admin/': {
-      id: '/admin/'
-      path: '/'
-      fullPath: '/admin/'
-      preLoaderRoute: typeof AdminIndexRouteImport
+    '/admin/$': {
+      id: '/admin/$'
+      path: '/$'
+      fullPath: '/admin/$'
+      preLoaderRoute: typeof AdminSplatRouteImport
       parentRoute: typeof AdminRoute
     }
-    '/admin/analytics': {
-      id: '/admin/analytics'
-      path: '/analytics'
-      fullPath: '/admin/analytics'
-      preLoaderRoute: typeof AdminAnalyticsRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/careers': {
-      id: '/admin/careers'
+    '/careers/': {
+      id: '/careers/'
       path: '/careers'
-      fullPath: '/admin/careers'
-      preLoaderRoute: typeof AdminCareersRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/clients': {
-      id: '/admin/clients'
-      path: '/clients'
-      fullPath: '/admin/clients'
-      preLoaderRoute: typeof AdminClientsRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/contacts': {
-      id: '/admin/contacts'
-      path: '/contacts'
-      fullPath: '/admin/contacts'
-      preLoaderRoute: typeof AdminContactsRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/hr': {
-      id: '/admin/hr'
-      path: '/hr'
-      fullPath: '/admin/hr'
-      preLoaderRoute: typeof AdminHrRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/login': {
-      id: '/admin/login'
-      path: '/login'
-      fullPath: '/admin/login'
-      preLoaderRoute: typeof AdminLoginRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/projects': {
-      id: '/admin/projects'
-      path: '/projects'
-      fullPath: '/admin/projects'
-      preLoaderRoute: typeof AdminProjectsRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/roles': {
-      id: '/admin/roles'
-      path: '/roles'
-      fullPath: '/admin/roles'
-      preLoaderRoute: typeof AdminRolesRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/settings': {
-      id: '/admin/settings'
-      path: '/settings'
-      fullPath: '/admin/settings'
-      preLoaderRoute: typeof AdminSettingsRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/training': {
-      id: '/admin/training'
-      path: '/training'
-      fullPath: '/admin/training'
-      preLoaderRoute: typeof AdminTrainingRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/users': {
-      id: '/admin/users'
-      path: '/users'
-      fullPath: '/admin/users'
-      preLoaderRoute: typeof AdminUsersRouteImport
-      parentRoute: typeof AdminRoute
+      fullPath: '/careers/'
+      preLoaderRoute: typeof CareersIndexRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/careers/apply': {
       id: '/careers/apply'
-      path: '/apply'
+      path: '/careers/apply'
       fullPath: '/careers/apply'
       preLoaderRoute: typeof CareersApplyRouteImport
-      parentRoute: typeof CareersRoute
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/': {
+      id: '/services/'
+      path: '/services'
+      fullPath: '/services/'
+      preLoaderRoute: typeof ServicesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/$slug': {
+      id: '/services/$slug'
+      path: '/services/$slug'
+      fullPath: '/services/$slug'
+      preLoaderRoute: typeof ServicesSlugRouteImport
+      parentRoute: typeof rootRouteImport
     }
   }
 }
 
 interface AdminRouteChildren {
-  AdminAnalyticsRoute: typeof AdminAnalyticsRoute
-  AdminCareersRoute: typeof AdminCareersRoute
-  AdminClientsRoute: typeof AdminClientsRoute
-  AdminContactsRoute: typeof AdminContactsRoute
-  AdminHrRoute: typeof AdminHrRoute
-  AdminLoginRoute: typeof AdminLoginRoute
-  AdminProjectsRoute: typeof AdminProjectsRoute
-  AdminRolesRoute: typeof AdminRolesRoute
-  AdminSettingsRoute: typeof AdminSettingsRoute
-  AdminTrainingRoute: typeof AdminTrainingRoute
-  AdminUsersRoute: typeof AdminUsersRoute
-  AdminIndexRoute: typeof AdminIndexRoute
+  AdminSplatRoute: typeof AdminSplatRoute
 }
 
 const AdminRouteChildren: AdminRouteChildren = {
-  AdminAnalyticsRoute: AdminAnalyticsRoute,
-  AdminCareersRoute: AdminCareersRoute,
-  AdminClientsRoute: AdminClientsRoute,
-  AdminContactsRoute: AdminContactsRoute,
-  AdminHrRoute: AdminHrRoute,
-  AdminLoginRoute: AdminLoginRoute,
-  AdminProjectsRoute: AdminProjectsRoute,
-  AdminRolesRoute: AdminRolesRoute,
-  AdminSettingsRoute: AdminSettingsRoute,
-  AdminTrainingRoute: AdminTrainingRoute,
-  AdminUsersRoute: AdminUsersRoute,
-  AdminIndexRoute: AdminIndexRoute,
+  AdminSplatRoute: AdminSplatRoute,
 }
 
 const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
-
-interface CareersRouteChildren {
-  CareersApplyRoute: typeof CareersApplyRoute
-}
-
-const CareersRouteChildren: CareersRouteChildren = {
-  CareersApplyRoute: CareersApplyRoute,
-}
-
-const CareersRouteWithChildren =
-  CareersRoute._addFileChildren(CareersRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   AdminRoute: AdminRouteWithChildren,
-  CareersRoute: CareersRouteWithChildren,
+  CaseStudiesRoute: CaseStudiesRoute,
   ContactRoute: ContactRoute,
+  EngagementModelsRoute: EngagementModelsRoute,
+  IndustriesRoute: IndustriesRoute,
   PrivacyRoute: PrivacyRoute,
-  ServicesRoute: ServicesRoute,
   TeamRoute: TeamRoute,
   TermsRoute: TermsRoute,
+  CareersApplyRoute: CareersApplyRoute,
+  ServicesSlugRoute: ServicesSlugRoute,
+  CareersIndexRoute: CareersIndexRoute,
+  ServicesIndexRoute: ServicesIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -1,12 +1,14 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { CookieConsent } from "@/components/site/CookieConsent";
+import { jsonLd, organizationJsonLd } from "@/lib/seo";
 import {
   Outlet,
   Link,
   createRootRouteWithContext,
   useRouter,
-  useRouterState,
   HeadContent,
   Scripts,
+  type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 
@@ -38,7 +40,7 @@ function NotFoundComponent() {
   );
 }
 
-function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
+function ErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);
   const router = useRouter();
   useEffect(() => {
@@ -81,28 +83,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Dzeno Tech Nepal — Software, IT Services & IT Training" },
-      {
-        name: "description",
-        content:
-          "Dzeno Tech Nepal Pvt. Ltd. builds software, delivers IT services, and runs practical IT training for growing businesses in Kathmandu, Nepal.",
-      },
-      { name: "keywords", content: "software development, IT services, IT training, web development, mobile app development, cloud solutions, digital marketing, SEO, Nepal, Kathmandu" },
+      { title: "Dzeno Tech Nepal — Software Engineering and AI Automation Partner" },
       { name: "author", content: "Dzeno Tech Nepal Pvt. Ltd." },
-      { name: "robots", content: "index, follow" },
-      { name: "googlebot", content: "index, follow" },
-      { property: "og:type", content: "website" },
-      { property: "og:title", content: "Dzeno Tech Nepal — Software, IT Services & IT Training" },
-      { property: "og:description", content: "Dzeno Tech Nepal Pvt. Ltd. builds software, delivers IT services, and runs practical IT training for growing businesses in Kathmandu, Nepal." },
-      { property: "og:url", content: "https://dzenotechnepal.com.np/" },
-      { property: "og:image", content: "https://dzenotechnepal.com.np/logo.png" },
-      { property: "og:site_name", content: "Dzeno Tech Nepal" },
-      { property: "og:locale", content: "en_US" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Dzeno Tech Nepal — Software, IT Services & IT Training" },
-      { name: "twitter:description", content: "Dzeno Tech Nepal Pvt. Ltd. builds software, delivers IT services, and runs practical IT training for growing businesses in Kathmandu, Nepal." },
-      { name: "twitter:image", content: "https://dzenotechnepal.com.np/logo.png" },
-      { name: "twitter:site", content: "@dzenotechnepal" },
+      { name: "theme-color", content: "#0B1020" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
@@ -110,46 +93,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap",
       },
       { rel: "icon", type: "image/png", sizes: "32x32", href: "/favicon.png" },
       { rel: "icon", type: "image/png", sizes: "16x16", href: "/favicon.png" },
       { rel: "apple-touch-icon", sizes: "180x180", href: "/favicon.png" },
       { rel: "shortcut icon", href: "/favicon.png" },
-      { rel: "canonical", href: "https://dzenotechnepal.com.np/" },
     ],
-    scripts: [
-      {
-        type: "application/ld+json",
-        innerHTML: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "Organization",
-          "name": "Dzeno Tech Nepal Pvt. Ltd.",
-          "url": "https://dzenotechnepal.com.np",
-          "logo": "https://dzenotechnepal.com.np/logo.png",
-          "description": "Dzeno Tech Nepal Pvt. Ltd. builds software, delivers IT services, and runs practical IT training for growing businesses in Kathmandu, Nepal.",
-          "address": {
-            "@type": "PostalAddress",
-            "addressLocality": "Kathmandu",
-            "addressCountry": "NP"
-          },
-          "contactPoint": {
-            "@type": "ContactPoint",
-            "telephone": "+977-9744621447",
-            "contactType": "customer service",
-            "email": "dzenotechnepal77@gmail.com"
-          },
-          "sameAs": [
-            "https://www.linkedin.com/company/dzeno-tech-nepal/",
-            "https://www.facebook.com/profile.php?id=61594519552480",
-            "https://www.instagram.com/dzenotechnepal",
-            "https://www.tiktok.com/@dzenotechnepal",
-            "https://github.com/dzenotechnepal",
-            "https://gitlab.com/dzenotechnepal"
-          ]
-        })
-      }
-    ]
+    scripts: [jsonLd(organizationJsonLd())],
   }),
   shellComponent: RootShell,
   component: RootComponent,
@@ -162,20 +113,6 @@ function RootShell({ children }: { children: ReactNode }) {
     <html lang="en">
       <head>
         <HeadContent />
-        <script
-          async
-          src="https://www.googletagmanager.com/gtag/js?id=G-9JD0EJ9ELZ"
-        />
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              window.dataLayer = window.dataLayer || [];
-              function gtag(){dataLayer.push(arguments);}
-              gtag('js', new Date());
-              gtag('config', 'G-9JD0EJ9ELZ');
-            `,
-          }}
-        />
       </head>
       <body>
         {children}
@@ -203,17 +140,16 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
-  const routerState = useRouterState();
-  const isAdmin = routerState.location.pathname.startsWith("/admin");
 
   return (
     <QueryClientProvider client={queryClient}>
-      {!isAdmin && <Navbar />}
-      <main className={isAdmin ? undefined : "min-h-screen"}>
+      <Navbar />
+      <main id="main" className="min-h-screen">
         {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
         <Outlet />
       </main>
-      {!isAdmin && <Footer />}
+      <Footer />
+      <CookieConsent />
       <Toaster />
     </QueryClientProvider>
   );

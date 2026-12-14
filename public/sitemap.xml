@@ -1,74 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <!-- Homepage -->
-  <url>
-    <loc>https://dzenotechnepal.com.np/</loc>
-    <lastmod>2025-10-10</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
-
-  <!-- About Page -->
-  <url>
-    <loc>https://dzenotechnepal.com.np/about</loc>
-    <lastmod>2025-10-10</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <!-- Services Page -->
-  <url>
-    <loc>https://dzenotechnepal.com.np/services</loc>
-    <lastmod>2025-10-10</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-
-  <!-- Contact Page -->
-  <url>
-    <loc>https://dzenotechnepal.com.np/contact</loc>
-    <lastmod>2025-10-10</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <!-- Careers Page -->
-  <url>
-    <loc>https://dzenotechnepal.com.np/careers</loc>
-    <lastmod>2025-10-10</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <!-- Careers Apply Page -->
-  <url>
-    <loc>https://dzenotechnepal.com.np/careers/apply</loc>
-    <lastmod>2025-10-10</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-
-  <!-- Team Page -->
-  <url>
-    <loc>https://dzenotechnepal.com.np/team</loc>
-    <lastmod>2025-10-10</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <!-- Privacy Policy -->
-  <url>
-    <loc>https://dzenotechnepal.com.np/privacy</loc>
-    <lastmod>2025-10-10</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
-  </url>
-
-  <!-- Terms of Service -->
-  <url>
-    <loc>https://dzenotechnepal.com.np/terms</loc>
-    <lastmod>2025-10-10</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
-  </url>
+  <url><loc>https://dzenotechnepal.com.np/</loc></url>
+  <url><loc>https://dzenotechnepal.com.np/services</loc></url>
+  <url><loc>https://dzenotechnepal.com.np/services/custom-software-development</loc></url>
+  <url><loc>https://dzenotechnepal.com.np/services/saas-development</loc></url>
+  <url><loc>https://dzenotechnepal.com.np/services/mobile-app-development</loc></url>
+  <url><loc>https://dzenotechnepal.com.np/services/ai-development</loc></url>
+  <url><loc>https://dzenotechnepal.com.np/services/ai-automation</loc></url>
+  <url><loc>https://dzenotechnepal.com.np/services/dedicated-development-teams</loc></url>
+  <url><loc>https://dzenotechnepal.com.np/services/devops-cloud-engineering</loc></url>
+  <url><loc>https://dzenotechnepal.com.np/services/technical-consulting</loc></url>
+  <url><loc>https://dzenotechnepal.com.np/industries</loc></url>
+  <url><loc>https://dzenotechnepal.com.np/case-studies</loc></url>
+  <url><loc>https://dzenotechnepal.com.np/engagement-models</loc></url>
+  <url><loc>https://dzenotechnepal.com.np/about</loc></url>
+  <url><loc>https://dzenotechnepal.com.np/contact</loc></url>
+  <url><loc>https://dzenotechnepal.com.np/careers</loc></url>
+  <url><loc>https://dzenotechnepal.com.np/privacy</loc></url>
+  <url><loc>https://dzenotechnepal.com.np/terms</loc></url>
 </urlset>

@@ -1,47 +1,48 @@
 import type { ReactNode } from "react";
-import { Reveal } from "./Reveal";
-import { PixelField } from "./PixelField";
 
+/**
+ * Dark hero used at the top of every inner page. Uses CSS load animations
+ * (not scroll observers) so the H1 is visible immediately for LCP.
+ */
 export function PageHero({
   eyebrow,
   title,
   subtitle,
   children,
+  breadcrumbs,
 }: {
   eyebrow: string;
   title: ReactNode;
-  subtitle?: string;
-  children?: ReactNode;
+  subtitle?: ReactNode | undefined;
+  children?: ReactNode | undefined;
+  breadcrumbs?: ReactNode | undefined;
 }) {
   return (
-    <section className="relative overflow-hidden pb-16 pt-32 md:pb-24 md:pt-44">
-      <div className="aurora" aria-hidden="true" />
+    <section className="theme-dark relative overflow-hidden pb-20 pt-36 md:pb-28 md:pt-44">
       <div className="absolute inset-0 grid-backdrop" aria-hidden="true" />
-      <PixelField density={0.00006} />
-      <div
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-b from-transparent to-background"
-        aria-hidden="true"
-      />
+      <div className="aurora" aria-hidden="true" />
       <div className="container-x relative">
-        <Reveal>
-          <p className="eyebrow">
-            <span className="dot-pulse" aria-hidden="true" />
-            {eyebrow}
-          </p>
-        </Reveal>
-        <Reveal delay={100} variant="blur">
-          <h1 className="mt-6 max-w-4xl text-4xl font-semibold leading-[1.05] sm:text-5xl md:text-6xl lg:text-7xl">
-            {title}
-          </h1>
-        </Reveal>
-        {subtitle && (
-          <Reveal delay={200}>
-            <p className="mt-7 max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg">
-              {subtitle}
-            </p>
-          </Reveal>
+        {breadcrumbs && (
+          <div className="load-in mb-8" style={{ ["--d" as string]: "0ms" }}>
+            {breadcrumbs}
+          </div>
         )}
-        {children && <Reveal delay={300}>{children}</Reveal>}
+        <p className="eyebrow load-in" style={{ ["--d" as string]: "60ms" }}>
+          {eyebrow}
+        </p>
+        <h1 className="text-display load-in mt-4 max-w-4xl" style={{ ["--d" as string]: "140ms" }}>
+          {title}
+        </h1>
+        {subtitle && (
+          <p className="text-lede load-in mt-6 max-w-2xl" style={{ ["--d" as string]: "240ms" }}>
+            {subtitle}
+          </p>
+        )}
+        {children && (
+          <div className="load-in mt-10" style={{ ["--d" as string]: "340ms" }}>
+            {children}
+          </div>
+        )}
       </div>
     </section>
   );
