@@ -11,6 +11,8 @@ import {
   WalletCards,
   ReceiptText,
   Palmtree,
+  MessageSquare,
+  BriefcaseBusiness,
 } from "lucide-react";
 import StatCard from "../components/ui/StatCard";
 import Badge from "../components/ui/Badge";
@@ -23,6 +25,7 @@ const Dashboard = () => {
   const navigate = useNavigate();
   const isCompanyViewer = ["superadmin", "admin", "ceo"].includes(user?.role);
   const [stats, setStats] = useState(null);
+  const [submissions, setSubmissions] = useState(null);
   const [loading, setLoading] = useState(true);
 
   const fetchStats = useCallback(async () => {
@@ -30,13 +33,19 @@ const Dashboard = () => {
       setLoading(true);
       const res = await api.get("/dashboard/stats");
       setStats(res.data.data);
+      if (isCompanyViewer) {
+        api
+          .get("/submissions/summary")
+          .then((r) => setSubmissions(r.data.data))
+          .catch(() => {});
+      }
     } catch (err) {
       console.error(err);
       toast.error("Failed to load dashboard stats");
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [isCompanyViewer]);
 
   useEffect(() => {
     const timeoutId = window.setTimeout(() => {
@@ -123,6 +132,43 @@ const Dashboard = () => {
               icon={Banknote}
               color="#a855f7"
             />
+          </div>
+
+          {/* Website submissions */}
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))",
+              gap: "16px",
+              marginBottom: "24px",
+            }}
+          >
+            <button
+              type="button"
+              onClick={() => navigate("/admin/submissions")}
+              style={{ textAlign: "left", padding: 0, background: "none", border: 0, cursor: "pointer" }}
+              aria-label="Open project inquiries"
+            >
+              <StatCard
+                title={`New project inquiries (${submissions?.totalInquiries ?? 0} total)`}
+                value={submissions?.newInquiries ?? 0}
+                icon={MessageSquare}
+                color="#06b6d4"
+              />
+            </button>
+            <button
+              type="button"
+              onClick={() => navigate("/admin/submissions?tab=applications")}
+              style={{ textAlign: "left", padding: 0, background: "none", border: 0, cursor: "pointer" }}
+              aria-label="Open job applications"
+            >
+              <StatCard
+                title={`New job applications (${submissions?.totalApplications ?? 0} total)`}
+                value={submissions?.newApplications ?? 0}
+                icon={BriefcaseBusiness}
+                color="#ec4899"
+              />
+            </button>
           </div>
 
           <div style={{ display: "grid", gridTemplateColumns: "2fr 1fr", gap: "16px" }}>

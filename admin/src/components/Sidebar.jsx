@@ -1,4 +1,6 @@
 import { NavLink } from "react-router-dom";
+import { useEffect, useState } from "react";
+import api from "../api/axios";
 import {
   LayoutDashboard,
   Users,
@@ -23,6 +25,7 @@ import Badge from "./ui/Badge";
 const Sidebar = ({ onNavigate }) => {
   const { user, hasRole } = useAuth();
   const isAdmin = hasRole(["admin", "superadmin", "ceo"]);
+  const newSubmissions = useNewSubmissions(isAdmin);
 
   return (
     <div className="sidebar">
@@ -113,7 +116,12 @@ const Sidebar = ({ onNavigate }) => {
               className={({ isActive }) => `sidebar-link ${isActive ? "active" : ""}`}
             >
               <Inbox size={20} />
-              <span>Submissions</span>
+              <span>Website submissions</span>
+              {newSubmissions > 0 && (
+                <span className="count-pill sidebar-count" aria-label={`${newSubmissions} new`}>
+                  {newSubmissions}
+                </span>
+              )}
             </NavLink>
             <NavLink
               onClick={onNavigate}
@@ -203,3 +211,29 @@ const Sidebar = ({ onNavigate }) => {
 };
 
 export default Sidebar;
+
+/** Number of new website inquiries + applications, refreshed every 2 minutes */
+function useNewSubmissions(enabled) {
+  const [count, setCount] = useState(0);
+  useEffect(() => {
+    if (!enabled) return undefined;
+    let cancelled = false;
+    const load = () =>
+      api
+        .get("/submissions/summary")
+        .then((res) => {
+          const d = res.data.data || {};
+          if (!cancelled) setCount((d.newInquiries || 0) + (d.newApplications || 0));
+        })
+        .catch(() => {});
+    load();
+    const timer = window.setInterval(load, 120000);
+    window.addEventListener("submissions:changed", load);
+    return () => {
+      cancelled = true;
+      window.clearInterval(timer);
+      window.removeEventListener("submissions:changed", load);
+    };
+  }, [enabled]);
+  return count;
+}

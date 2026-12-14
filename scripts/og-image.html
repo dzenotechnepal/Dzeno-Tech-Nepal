@@ -1,0 +1,58 @@
+<!doctype html>
+<!-- Source for public/og-image.png (1200x630). Regenerate: npm run og-image -->
+<html>
+<head>
+<meta charset="utf-8" />
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=block" rel="stylesheet" />
+<style>
+  * { margin: 0; box-sizing: border-box; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    font-family: "Geist", sans-serif; color: #f8fafc; background: #0b1020;
+    position: relative; padding: 72px 80px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .grid {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(rgb(148 163 184 / 7%) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(148 163 184 / 7%) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse 80% 90% at 75% 30%, #000 30%, transparent 75%);
+  }
+  .glow {
+    position: absolute; width: 720px; height: 720px; right: -220px; top: -320px; border-radius: 50%;
+    background: radial-gradient(circle, rgb(37 99 235 / 38%), rgb(99 102 241 / 12%) 45%, transparent 70%);
+  }
+  .top, .main, .bottom { position: relative; }
+  .top { display: flex; justify-content: space-between; align-items: center; }
+  .top img { height: 54px; }
+  .tag { font-size: 22px; color: #94a3b8; }
+  h1 { font-size: 76px; font-weight: 600; line-height: 1.02; letter-spacing: -0.045em; max-width: 960px; }
+  h1 span { display: block; }
+  h1 .soft { color: #94a3b8; }
+  .bottom { display: flex; justify-content: space-between; align-items: flex-end; font-size: 22px; color: #cbd5e1; }
+  .services { display: flex; gap: 10px; }
+  .services b { font-weight: 500; border: 1px solid rgb(148 163 184 / 25%); border-radius: 999px; padding: 9px 18px; background: rgb(15 23 42 / 70%); }
+  .url { color: #5ad1fc; font-weight: 500; }
+  .bar { position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: linear-gradient(90deg, #2563eb, #6366f1, #5ad1fc); }
+</style>
+</head>
+<body>
+  <div class="grid"></div>
+  <div class="glow"></div>
+  <div class="top">
+    <img src="../public/logo.png" alt="" />
+    <span class="tag">Your technology partner. From idea to production.</span>
+  </div>
+  <h1 class="main">
+    <span>Build better software.</span>
+    <span>Automate smarter.</span>
+    <span class="soft">Scale faster.</span>
+  </h1>
+  <div class="bottom">
+    <div class="services"><b>Custom software</b><b>SaaS</b><b>AI automation</b><b>Dedicated teams</b></div>
+    <span class="url">dzenotechnepal.com.np</span>
+  </div>
+  <div class="bar"></div>
+</body>
+</html>
