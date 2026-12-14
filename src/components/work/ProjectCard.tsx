@@ -1,5 +1,6 @@
 import type { Project } from "@/content/work";
 import { ProjectMock } from "./ProjectMock";
+import { ProjectScreenshot, hasScreenshot } from "./ProjectScreenshot";
 
 /** Compact project card used on the homepage. */
 export function ProjectCard({ project: p }: { project: Project }) {
@@ -7,9 +8,15 @@ export function ProjectCard({ project: p }: { project: Project }) {
     <article className="card-surface group flex h-full flex-col overflow-hidden rounded-2xl">
       <div className="relative overflow-hidden border-b border-border bg-surface p-6 md:p-8">
         <ProjectBadge project={p} className="absolute left-4 top-4 z-10" />
-        <div className="transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-1 group-hover:scale-[1.015]">
-          <ProjectMock kind={p.mock} />
-        </div>
+        {hasScreenshot(p) ? (
+          <div className="pt-8">
+            <ProjectScreenshot project={p} />
+          </div>
+        ) : (
+          <div className="transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-1 group-hover:scale-[1.015]">
+            <ProjectMock kind={p.mock} />
+          </div>
+        )}
       </div>
       <div className="flex flex-1 flex-col p-7 md:p-8">
         <p className="text-sm text-primary">{p.industry}</p>

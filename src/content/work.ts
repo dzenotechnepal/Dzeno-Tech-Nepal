@@ -19,6 +19,8 @@ export interface Project {
   client?: string;
   /** Public URL of the live product, if it can be shared */
   url?: string;
+  /** Link text when the URL itself shouldn't be shown (e.g. a bare IP) */
+  urlLabel?: string;
   /** e.g. "B2B2C SaaS marketplace" */
   projectType?: string;
   market?: string;
@@ -42,7 +44,8 @@ export const projects: Project[] = [
     id: "ieats",
     demo: false,
     client: "iEats",
-    url: "https://ieats.au",
+    url: "http://51.21.230.83/",
+    urlLabel: "Visit the live iEats platform",
     title: "iEats: restaurant discovery, booking and ordering SaaS",
     category: "product",
     industry: "Hospitality and food-tech",
