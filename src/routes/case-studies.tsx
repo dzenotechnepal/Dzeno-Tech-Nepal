@@ -6,6 +6,7 @@ import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 import { Reveal } from "@/components/site/Reveal";
 import { CtaSection } from "@/components/site/CtaSection";
 import { ProjectMock } from "@/components/work/ProjectMock";
+import { ProjectScreenshot, hasScreenshot } from "@/components/work/ProjectScreenshot";
 import { ProjectBadge, StackList } from "@/components/work/ProjectCard";
 import { projects, type Project } from "@/content/work";
 import { SITE_URL, serviceCategories, servicePages, type CategoryId } from "@/content/site";
@@ -165,9 +166,15 @@ function ProjectRow({ project: p, flip }: { project: Project; flip: boolean }) {
         )}
       >
         <ProjectBadge project={p} className="absolute left-4 top-4" />
-        <div className="w-full py-6 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-1 group-hover:scale-[1.02]">
-          <ProjectMock kind={p.mock} />
-        </div>
+        {hasScreenshot(p) ? (
+          <div className="w-full pt-6">
+            <ProjectScreenshot project={p} tall />
+          </div>
+        ) : (
+          <div className="w-full py-6 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-1 group-hover:scale-[1.02]">
+            <ProjectMock kind={p.mock} />
+          </div>
+        )}
       </div>
 
       <div className="p-7 md:p-10">
@@ -188,7 +195,7 @@ function ProjectRow({ project: p, flip }: { project: Project; flip: boolean }) {
             rel="noopener noreferrer"
             className="group/live mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-foreground transition-colors hover:text-primary"
           >
-            Visit {p.url.replace(/^https?:\/\//, "")}
+            {p.urlLabel ?? `Visit ${p.url.replace(/^https?:\/\//, "").replace(/\/$/, "")}`}
             <ArrowUpRight
               className="size-4 transition-transform duration-300 group-hover/live:-translate-y-0.5 group-hover/live:translate-x-0.5"
               aria-hidden="true"
