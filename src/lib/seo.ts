@@ -108,7 +108,7 @@ export function organizationJsonLd() {
         image: DEFAULT_OG_IMAGE,
         slogan: company.tagline,
         description:
-          "Software engineering and AI automation partner building custom software, SaaS products, mobile apps and dedicated development teams for startups and growing businesses worldwide.",
+          "Website, custom software and mobile app development company. We also build e-commerce stores and provide IT consultancy, digital marketing and SEO, and AI automation for startups and growing businesses worldwide.",
         email: company.email,
         telephone: company.phone,
         address: {

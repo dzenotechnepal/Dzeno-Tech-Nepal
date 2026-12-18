@@ -83,7 +83,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Dzeno Tech Nepal — Software Engineering and AI Automation Partner" },
+      { title: "Dzeno Tech Nepal — Website, Software and Mobile App Development" },
       { name: "author", content: "Dzeno Tech Nepal Pvt. Ltd." },
       { name: "theme-color", content: "#0B1020" },
     ],

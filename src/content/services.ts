@@ -29,20 +29,392 @@ export interface ServiceContent {
 }
 
 export const services: Record<ServiceSlug, ServiceContent> = {
+  "website-development": {
+    slug: "website-development",
+    name: "Website development",
+    serviceType: "Website development",
+    metaTitle: "Website Development Company: Business Websites and Web Apps | Dzeno Tech Nepal",
+    metaDescription:
+      "Business websites, corporate websites, landing pages and custom web applications that load fast, rank in search and turn visitors into enquiries. Designed and built by Dzeno Tech Nepal.",
+    h1: "Websites that bring in business, not just visitors",
+    intro:
+      "We design and build business websites, corporate websites, landing pages and web applications that load fast, are easy to update and make it simple for visitors to contact you, book or buy.",
+    glance: {
+      deliverables: [
+        "Business or corporate website",
+        "Landing pages for campaigns",
+        "Content management you can update yourself",
+        "SEO setup, analytics and hosting",
+      ],
+      engagement: "Fixed-scope project with milestones",
+      firstStep: "Goals and content review",
+    },
+    problem: {
+      title: "An outdated website quietly costs you clients",
+      points: [
+        "The site is slow, hard to use on phones or looks dated next to competitors",
+        "Visitors can't quickly see what you offer or how to contact you",
+        "Every text or image change needs a developer",
+        "The site doesn't show up when people search for what you do",
+      ],
+    },
+    solution: {
+      title: "A fast, clear website your team can run",
+      copy: "We start from what the website needs to achieve, usually enquiries, bookings or sales, then design and build every page around it. You get a site that works on every device, is easy to edit and is set up to be found in search.",
+      points: [
+        "Clear structure and copy that leads visitors to contact you",
+        "Mobile-first design that matches your brand",
+        "A content management system so you can edit pages yourself",
+        "Technical SEO, analytics and fast hosting from day one",
+      ],
+    },
+    deliverables: [
+      {
+        title: "Business and corporate websites",
+        copy: "Multi-page sites that present your company, services and team clearly.",
+      },
+      {
+        title: "Landing pages",
+        copy: "Focused pages for campaigns, launches and ads, built to convert.",
+      },
+      {
+        title: "Web applications",
+        copy: "Portals, dashboards and booking tools that go beyond a brochure site.",
+      },
+      {
+        title: "Content management",
+        copy: "An easy editor for pages, blog posts, images and team updates.",
+      },
+      {
+        title: "Forms and integrations",
+        copy: "Contact and booking forms connected to email, CRM, WhatsApp or chat.",
+      },
+      {
+        title: "SEO, analytics and hosting",
+        copy: "Search-ready pages, privacy-friendly analytics, SSL and reliable hosting.",
+      },
+    ],
+    tech: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "WordPress",
+      "Headless CMS",
+      "Node.js",
+      "Vercel",
+      "Cloudflare",
+      "Google Analytics 4",
+    ],
+    benefits: [
+      { title: "More enquiries", copy: "Clear pages and calls to action that lead to contact." },
+      { title: "Fast on every device", copy: "Quick load times on phones and slow connections." },
+      { title: "Easy to update", copy: "Change text, images and posts without a developer." },
+      { title: "Found in search", copy: "Built with technical SEO and clean page structure." },
+    ],
+    approach: [
+      {
+        title: "Plan",
+        copy: "Agree goals, audience, pages and content with you.",
+      },
+      {
+        title: "Design",
+        copy: "Page designs you review and approve before development.",
+      },
+      {
+        title: "Build",
+        copy: "Develop, add your content and test on real devices.",
+      },
+      {
+        title: "Launch and support",
+        copy: "Go live, connect analytics and hand over with training.",
+      },
+    ],
+    faqs: [
+      {
+        q: "How long does a business website take?",
+        a: "A focused business website usually takes a few weeks from approved content to launch. Larger corporate sites and web applications take longer. After a short call we give you a timeline based on the pages and features you need.",
+      },
+      {
+        q: "Will I be able to update the website myself?",
+        a: "Yes. We set up a content management system so your team can edit text, images, blog posts and other content without touching code, and we show you how to use it.",
+      },
+      {
+        q: "Do you handle hosting, domain and SSL?",
+        a: "Yes. We can set up hosting, connect your domain and configure SSL, or work with the hosting you already have. Accounts are kept in your name so you stay in control.",
+      },
+      {
+        q: "Can you redesign our existing website?",
+        a: "Yes. We review what works today, keep the content and search rankings that matter, and plan redirects so existing links keep working after the new site goes live.",
+      },
+    ],
+    cta: {
+      title: "Need a new website or a redesign?",
+      copy: "Tell us about your business and what the website should achieve. We'll suggest the right scope and a realistic timeline.",
+      label: "Discuss your website",
+    },
+    related: ["digital-marketing-seo", "ecommerce-development", "custom-software-development"],
+  },
+
+  "ecommerce-development": {
+    slug: "ecommerce-development",
+    name: "E-commerce development",
+    serviceType: "E-commerce development",
+    metaTitle: "E-commerce Development: Online Stores, Payments and Inventory | Dzeno Tech Nepal",
+    metaDescription:
+      "Online stores with secure payment integrations, inventory management and order workflows. E-commerce development on Shopify, WooCommerce or a custom platform.",
+    h1: "Online stores that are easy to buy from and easy to run",
+    intro:
+      "We build online stores with secure payments, inventory management and order workflows, on Shopify, WooCommerce or a custom platform when your business needs more flexibility.",
+    glance: {
+      deliverables: [
+        "Online store design and development",
+        "Payment gateway integration",
+        "Inventory and order management",
+        "Shipping, tax and notifications",
+      ],
+      engagement: "Fixed-scope project with milestones",
+      firstStep: "Catalogue and sales process review",
+    },
+    problem: {
+      title: "Selling online gets complicated fast",
+      points: [
+        "Checkout is slow or confusing, so customers leave before paying",
+        "Stock levels in the store don't match what's on the shelf",
+        "Orders, payments and deliveries are tracked by hand",
+        "Local payment methods your customers prefer aren't supported",
+      ],
+    },
+    solution: {
+      title: "A store built around how you sell",
+      copy: "We choose the right platform for your catalogue, budget and growth plans, then build a store with a smooth checkout, the payment methods your customers use, and the stock and order tools your team needs every day.",
+      points: [
+        "Platform choice: Shopify, WooCommerce or a custom build",
+        "International and local payment gateways",
+        "Inventory synced with your stock and suppliers",
+        "Order, delivery and customer notifications automated",
+      ],
+    },
+    deliverables: [
+      {
+        title: "Store design",
+        copy: "Product pages, search and checkout designed for mobile shoppers.",
+      },
+      {
+        title: "Payment integrations",
+        copy: "Cards, wallets and local gateways, set up securely.",
+      },
+      {
+        title: "Inventory management",
+        copy: "Stock levels, variants and low-stock alerts in one place.",
+      },
+      {
+        title: "Order management",
+        copy: "Order status, invoices, refunds and delivery tracking.",
+      },
+      {
+        title: "Integrations",
+        copy: "Connect accounting, shipping, marketplaces and marketing tools.",
+      },
+      {
+        title: "Reports",
+        copy: "Sales, products and customer reports to guide decisions.",
+      },
+    ],
+    tech: [
+      "Shopify",
+      "WooCommerce",
+      "Next.js",
+      "React",
+      "Node.js",
+      "PostgreSQL",
+      "Stripe",
+      "PayPal",
+      "eSewa",
+      "Khalti",
+    ],
+    benefits: [
+      { title: "Smoother checkout", copy: "Fewer steps between choosing a product and paying." },
+      { title: "Accurate stock", copy: "Sell only what you have, across every channel." },
+      { title: "Less admin", copy: "Orders, invoices and notifications handled automatically." },
+      { title: "Room to grow", copy: "Add products, channels and markets without rebuilding." },
+    ],
+    approach: [
+      {
+        title: "Review",
+        copy: "Map your catalogue, pricing, payments and delivery process.",
+      },
+      {
+        title: "Choose the platform",
+        copy: "Recommend Shopify, WooCommerce or custom, with costs explained.",
+      },
+      {
+        title: "Build and test",
+        copy: "Develop the store and test real orders end to end.",
+      },
+      {
+        title: "Launch and support",
+        copy: "Go live, train your team and improve based on sales data.",
+      },
+    ],
+    faqs: [
+      {
+        q: "Should we use Shopify, WooCommerce or a custom store?",
+        a: "Shopify is quick to launch and easy to run. WooCommerce suits businesses already on WordPress. A custom store makes sense when you need unusual pricing, workflows or integrations. We'll compare the options against your catalogue and budget.",
+      },
+      {
+        q: "Which payment methods can you integrate?",
+        a: "Card payments and wallets through providers such as Stripe and PayPal, and local gateways such as eSewa and Khalti for customers in Nepal, depending on where you sell and what your payment provider supports.",
+      },
+      {
+        q: "Can you connect the store to our existing systems?",
+        a: "Yes. We can connect inventory, accounting, delivery partners and marketplaces so orders and stock stay in sync without manual copying.",
+      },
+    ],
+    cta: {
+      title: "Planning an online store?",
+      copy: "Tell us what you sell and how you deliver it. We'll recommend a platform and a realistic plan.",
+      label: "Discuss your store",
+    },
+    related: ["website-development", "digital-marketing-seo", "custom-software-development"],
+  },
+
+  "digital-marketing-seo": {
+    slug: "digital-marketing-seo",
+    name: "Digital marketing and SEO",
+    serviceType: "Search engine optimization and digital marketing",
+    metaTitle: "SEO and Digital Marketing Services | Dzeno Tech Nepal",
+    metaDescription:
+      "Search engine optimization, technical SEO, local search and digital marketing campaigns that help the right customers find your business online.",
+    h1: "Get found by the customers already searching for you",
+    intro:
+      "We improve your visibility in search and run focused digital campaigns, starting with the technical foundations of your website and measuring results with clear, honest reporting.",
+    glance: {
+      deliverables: [
+        "Technical SEO audit and fixes",
+        "Keyword and content plan",
+        "Local search and Google Business Profile",
+        "Campaign setup and monthly reporting",
+      ],
+      engagement: "Monthly retainer or one-off audit",
+      firstStep: "Website and search visibility review",
+    },
+    problem: {
+      title: "A good website nobody finds",
+      points: [
+        "The site doesn't appear for the searches your customers make",
+        "Technical issues stop search engines from reading your pages",
+        "Ad spend goes out with no clear picture of what it brings in",
+        "Social and search activity isn't tied to enquiries or sales",
+      ],
+    },
+    solution: {
+      title: "Visibility built on solid foundations",
+      copy: "As developers, we fix the technical problems many marketing teams can't: speed, structure, indexing and structured data. Then we build content and campaigns around the searches that matter to your business, and report what they bring in.",
+      points: [
+        "Technical SEO: speed, indexing, structured data and site health",
+        "Keyword research and content plans for your services",
+        "Local SEO and Google Business Profile optimization",
+        "Search and social campaigns with conversion tracking",
+      ],
+    },
+    deliverables: [
+      {
+        title: "Technical SEO audit",
+        copy: "A prioritized list of issues affecting rankings, then the fixes.",
+      },
+      {
+        title: "On-page SEO",
+        copy: "Titles, descriptions, headings and internal links for each key page.",
+      },
+      {
+        title: "Content plan",
+        copy: "Topics and pages that match what your customers search for.",
+      },
+      {
+        title: "Local SEO",
+        copy: "Google Business Profile, local listings and location pages.",
+      },
+      {
+        title: "Digital campaigns",
+        copy: "Search and social ad campaigns with clear goals and budgets.",
+      },
+      {
+        title: "Analytics and reporting",
+        copy: "Conversion tracking and plain-language monthly reports.",
+      },
+    ],
+    tech: [
+      "Google Search Console",
+      "Google Analytics 4",
+      "Google Tag Manager",
+      "Google Business Profile",
+      "Google Ads",
+      "Meta Ads",
+      "Schema.org",
+      "PageSpeed Insights",
+      "Lighthouse",
+    ],
+    benefits: [
+      { title: "More qualified visitors", copy: "People searching for what you actually offer." },
+      { title: "Faster website", copy: "Speed and technical fixes that help users and rankings." },
+      { title: "Clear results", copy: "Reports that show enquiries, not just traffic." },
+      { title: "Lasting value", copy: "Search visibility that keeps working after campaigns end." },
+    ],
+    approach: [
+      {
+        title: "Audit",
+        copy: "Review your site, rankings, competitors and analytics.",
+      },
+      {
+        title: "Plan",
+        copy: "Agree target searches, content and campaign goals.",
+      },
+      {
+        title: "Improve",
+        copy: "Fix technical issues, optimize pages and publish content.",
+      },
+      {
+        title: "Measure",
+        copy: "Track enquiries and rankings, then adjust every month.",
+      },
+    ],
+    faqs: [
+      {
+        q: "How long does SEO take to show results?",
+        a: "Technical fixes can help within weeks, but steady ranking improvements usually take several months, depending on your site and competition. We set realistic expectations up front and report progress every month. No one can honestly guarantee a specific ranking.",
+      },
+      {
+        q: "Do you work on websites you didn't build?",
+        a: "Yes. We start with an audit of your existing site, then fix what we can directly or work with your current developer.",
+      },
+      {
+        q: "Do you run paid ads as well as SEO?",
+        a: "Yes, we can set up and manage search and social ad campaigns alongside SEO, with conversion tracking so you can see what each channel brings in.",
+      },
+    ],
+    cta: {
+      title: "Want more customers to find you online?",
+      copy: "Share your website and the customers you want to reach. We'll review where you stand and what would help most.",
+      label: "Request a website review",
+    },
+    related: ["website-development", "ecommerce-development", "technical-consulting"],
+  },
+
   "custom-software-development": {
     slug: "custom-software-development",
     name: "Custom software development",
     serviceType: "Custom software development",
     metaTitle: "Custom Software Development Company | Dzeno Tech Nepal",
     metaDescription:
-      "Custom web applications, APIs and business systems built around your workflows. Senior-led custom software development for startups and growing businesses worldwide.",
+      "Business management systems, CRM, ERP, automation and custom platforms built around your workflows. Custom software development for startups and growing businesses worldwide.",
     h1: "Custom software built around how your business works",
     intro:
-      "When spreadsheets, manual steps and disconnected tools start slowing you down, we design and build the web applications, APIs and internal systems that fit your operations, and integrate with everything you already use.",
+      "When spreadsheets, manual steps and disconnected tools start slowing you down, we design and build the business management systems, CRM and ERP tools, automation and custom platforms that fit your operations, and integrate with everything you already use.",
     glance: {
       deliverables: [
-        "Web application or internal platform",
-        "APIs and third-party integrations",
+        "Business management system, CRM or ERP",
+        "Automation and third-party integrations",
         "Admin tools, roles and permissions",
         "Documentation and handover",
       ],
@@ -70,6 +442,14 @@ export const services: Record<ServiceSlug, ServiceContent> = {
     },
     deliverables: [
       {
+        title: "Business management systems",
+        copy: "One platform for customers, staff, projects, billing and reports.",
+      },
+      {
+        title: "CRM and ERP",
+        copy: "Customer, sales, inventory and finance tools shaped around your process.",
+      },
+      {
         title: "Web applications",
         copy: "Customer portals, dashboards and internal tools that work on any device.",
       },
@@ -82,16 +462,8 @@ export const services: Record<ServiceSlug, ServiceContent> = {
         copy: "Approvals, notifications, scheduling and rules encoded in software.",
       },
       {
-        title: "Admin and reporting",
-        copy: "Back-office tools, exports and reports your team can use without developers.",
-      },
-      {
-        title: "Data migration",
-        copy: "Safe migration from spreadsheets or legacy systems, with validation.",
-      },
-      {
-        title: "Documentation and handover",
-        copy: "Technical docs, runbooks and training so your team can own it.",
+        title: "Data migration and handover",
+        copy: "Safe migration from spreadsheets or legacy systems, with docs and training.",
       },
     ],
     tech: [
@@ -933,20 +1305,20 @@ export const services: Record<ServiceSlug, ServiceContent> = {
 
   "technical-consulting": {
     slug: "technical-consulting",
-    name: "Technical consulting",
-    serviceType: "Technology consulting and software architecture",
-    metaTitle: "Technical Consulting, Software Architecture and Modernization | Dzeno Tech Nepal",
+    name: "IT consultancy and services",
+    serviceType: "IT consulting and IT services",
+    metaTitle: "IT Consultancy, Cloud Solutions, Integrations and IT Support | Dzeno Tech Nepal",
     metaDescription:
-      "Independent technical consulting: software architecture, code and system reviews, technology selection and application modernization planning from experienced engineers.",
-    h1: "Senior technical guidance for important decisions",
+      "IT consultancy and services: technical consulting, cloud solutions, system integrations, software architecture and ongoing IT support from experienced engineers.",
+    h1: "IT advice and support you can rely on",
     intro:
-      "Choosing a stack, scaling a system, modernizing legacy software or checking a vendor's work: decisions like these are expensive to get wrong. We give you experienced, independent engineering advice and a clear plan.",
+      "Choosing technology, moving to the cloud, connecting systems or keeping them running: decisions like these are expensive to get wrong. We give you experienced, independent advice, then help put it into practice.",
     glance: {
       deliverables: [
-        "Architecture review and recommendations",
-        "Code and security assessment",
-        "Technology selection",
-        "Modernization roadmap",
+        "Technical consulting and architecture review",
+        "Cloud solutions and migration",
+        "System integrations",
+        "Ongoing IT support",
       ],
       engagement: "Fixed-scope assessment or advisory retainer",
       firstStep: "Consultation to define the question",
@@ -976,31 +1348,33 @@ export const services: Record<ServiceSlug, ServiceContent> = {
         copy: "Assessment of scalability, reliability and maintainability, with recommendations.",
       },
       {
-        title: "Code audit",
-        copy: "Quality, security and test coverage review with prioritized findings.",
-      },
-      {
         title: "Technology selection",
         copy: "Objective comparison of frameworks, platforms and vendors.",
-      },
-      {
-        title: "Solution architecture",
-        copy: "Designs for new systems, documented and reviewed with your team.",
       },
       {
         title: "Modernization roadmap",
         copy: "A phased plan to move legacy systems to a modern stack.",
       },
       {
-        title: "Fractional technical leadership",
-        copy: "Ongoing advisory support for founders and product teams.",
+        title: "Cloud solutions",
+        copy: "Plan, migrate and run your systems on AWS, Azure or Google Cloud.",
+      },
+      {
+        title: "Integrations",
+        copy: "Connect business tools so data flows without manual copying.",
+      },
+      {
+        title: "IT support",
+        copy: "Monitoring, updates, fixes and help when something stops working.",
       },
     ],
     tech: [
+      "AWS",
+      "Microsoft Azure",
+      "Google Cloud",
+      "Microsoft 365",
+      "Google Workspace",
       "System design",
-      "Cloud architecture",
-      "Microservices and modular monoliths",
-      "Event-driven systems",
       "Security reviews",
       "Performance profiling",
     ],
@@ -1050,14 +1424,18 @@ export const services: Record<ServiceSlug, ServiceContent> = {
         a: "Yes. We provide an independent review of code quality, architecture, security and estimates, and explain the findings in a way that helps you make decisions with your vendor.",
       },
       {
+        q: "Do you provide ongoing IT support?",
+        a: "Yes. We can monitor, update and fix the systems and software we build or take over, on a monthly support plan with agreed response times.",
+      },
+      {
         q: "Do you also implement the recommendations?",
         a: "We can. Some clients take the plan to their own team; others ask us to deliver it through a project or a dedicated team. The advice is the same either way.",
       },
     ],
     cta: {
-      title: "Facing an important technical decision?",
-      copy: "Tell us what you're deciding and what's at stake. We'll suggest how we can help and what it involves.",
-      label: "Book a technical consultation",
+      title: "Need IT advice or support?",
+      copy: "Tell us what you're deciding or what needs fixing. We'll suggest how we can help and what it involves.",
+      label: "Book a consultation",
     },
     related: ["devops-cloud-engineering", "custom-software-development", "ai-development"],
   },
