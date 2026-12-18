@@ -28,8 +28,8 @@ export function Footer() {
             className="h-10 w-auto"
           />
           <p className="mt-5 max-w-xs text-sm leading-relaxed text-muted-foreground">
-            Software engineering and AI automation for startups and growing businesses. From idea to
-            production.
+            Websites, custom software and mobile apps for startups and growing businesses. From idea
+            to production.
           </p>
           <ul className="mt-6 flex flex-wrap gap-x-4 gap-y-2 text-sm">
             {company.socials.map((s) => (
@@ -75,16 +75,18 @@ export function Footer() {
         </FooterColumn>
 
         <FooterColumn title="Contact">
-          <li>
-            <a
-              href={`mailto:${company.email}`}
-              onClick={() => trackEvent("email_click", { location: "footer" })}
-              className="inline-flex items-start gap-2.5 text-muted-foreground transition-colors hover:text-foreground"
-            >
-              <Mail className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
-              {company.email}
-            </a>
-          </li>
+          {[company.infoEmail, company.email].map((address) => (
+            <li key={address}>
+              <a
+                href={`mailto:${address}`}
+                onClick={() => trackEvent("email_click", { location: "footer" })}
+                className="inline-flex items-start gap-2.5 break-all text-muted-foreground transition-colors hover:text-foreground"
+              >
+                <Mail className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+                {address}
+              </a>
+            </li>
+          ))}
           <li>
             <a
               href={company.phoneHref}

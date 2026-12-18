@@ -2,9 +2,9 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   ArrowRight,
   ArrowUpRight,
-  Layers,
-  BrainCircuit,
-  Users,
+  Globe,
+  Boxes,
+  Smartphone,
   Compass,
   Lightbulb,
   ClipboardCheck,
@@ -25,7 +25,8 @@ import { ArchitectureVisual } from "@/components/home/ArchitectureVisual";
 import { JourneySelector } from "@/components/home/JourneySelector";
 import { ProjectCard } from "@/components/work/ProjectCard";
 import { projects } from "@/content/work";
-import { serviceCategories, servicePages, type CategoryId } from "@/content/site";
+import { servicePages, type ServiceSlug } from "@/content/site";
+import { services } from "@/content/services";
 import { techGroups } from "@/content/tech";
 import { seo } from "@/lib/seo";
 import { trackCta } from "@/lib/analytics";
@@ -61,9 +62,9 @@ const faqs: Faq[] = [
 export const Route = createFileRoute("/")({
   head: () => ({
     ...seo({
-      title: "Dzeno Tech Nepal — Software Development and AI Automation Partner",
+      title: "Dzeno Tech Nepal — Website, Custom Software and Mobile App Development",
       description:
-        "Dzeno Tech Nepal builds scalable software products, AI-powered automation and dedicated engineering teams for startups and growing businesses worldwide. Discuss your project with our engineers.",
+        "Dzeno Tech Nepal builds business websites, custom software and mobile apps for startups and growing businesses, with e-commerce, IT consultancy, SEO and AI automation alongside. Discuss your project.",
       path: "/",
     }),
     scripts: [{ type: "application/ld+json", children: JSON.stringify(faqJsonLd(faqs)) }],
@@ -71,10 +72,10 @@ export const Route = createFileRoute("/")({
   component: Home,
 });
 
-const categoryIcon: Record<CategoryId, typeof Layers> = {
-  product: Layers,
-  ai: BrainCircuit,
-  partnership: Users,
+const coreIcon: Partial<Record<ServiceSlug, typeof Globe>> = {
+  "website-development": Globe,
+  "custom-software-development": Boxes,
+  "mobile-app-development": Smartphone,
 };
 
 const commitments = [
@@ -205,7 +206,7 @@ function Hero() {
             style={{ ["--d" as string]: "0ms" }}
           >
             <span className="size-1.5 rounded-full bg-cyan" aria-hidden="true" />
-            Software engineering and AI automation partner
+            Website, software and mobile app development
           </p>
           <h1 className="mt-7 text-[clamp(2.5rem,4.4vw,3.75rem)] font-semibold leading-[1.04] tracking-[-0.045em]">
             {lines.map((line, i) => (
@@ -219,8 +220,8 @@ function Hero() {
             ))}
           </h1>
           <p className="text-lede load-in mt-7 max-w-xl" style={{ ["--d" as string]: "560ms" }}>
-            We help startups and growing businesses build scalable software products, integrate
-            AI-powered automation, and accelerate engineering with reliable technical expertise.
+            We design and build business websites, custom software and mobile apps for startups and
+            growing businesses, and add automation where it saves your team real time.
           </p>
           <div
             className="load-in mt-10 flex flex-wrap gap-3"
@@ -277,13 +278,15 @@ function Hero() {
 /* ---------------------------------------------------------------- Services */
 
 function ServicesOverview() {
+  const core = servicePages.filter((p) => p.core);
+  const more = servicePages.filter((p) => !p.core);
   return (
     <section className="container-x section-y" aria-labelledby="services-heading">
       <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
         <SectionHeading
           eyebrow="What we do"
-          title={<span id="services-heading">Three ways we help you ship</span>}
-          description="Build a new product, put AI to work on your operations, or add senior engineering capacity to your team."
+          title={<span id="services-heading">Websites, software and mobile apps</span>}
+          description="Our three core services, from first design to launch and support."
         />
         <Reveal delay={150}>
           <Link
@@ -300,12 +303,14 @@ function ServicesOverview() {
       </div>
 
       <div className="mt-14 grid gap-5 lg:grid-cols-3">
-        {serviceCategories.map((cat, i) => {
-          const Icon = categoryIcon[cat.id];
-          const pages = servicePages.filter((p) => p.category === cat.id);
+        {core.map((p, i) => {
+          const Icon = coreIcon[p.slug] ?? Globe;
+          const content = services[p.slug];
           return (
-            <Reveal key={cat.id} delay={i * 110} className="h-full">
-              <article
+            <Reveal key={p.slug} delay={i * 110} className="h-full">
+              <Link
+                to="/services/$slug"
+                params={{ slug: p.slug }}
                 onPointerMove={trackSpotlight}
                 className="spotlight-card group flex h-full flex-col rounded-2xl p-7 shadow-[var(--shadow-card)] transition-transform duration-500 hover:-translate-y-1 md:p-8"
               >
@@ -313,35 +318,58 @@ function ServicesOverview() {
                   <Icon className="size-5" strokeWidth={1.7} aria-hidden="true" />
                 </span>
                 <h3 className="mt-6 text-xl font-semibold tracking-tight text-foreground">
-                  {cat.name}
+                  {content.name}
                 </h3>
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{cat.summary}</p>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{p.blurb}</p>
                 <ul className="mt-6 flex-1 space-y-2.5 border-t border-border pt-6 text-sm text-foreground/85">
-                  {cat.items.slice(0, 5).map((s) => (
-                    <li key={s.name} className="flex items-center gap-2.5">
-                      <span className="size-1 rounded-full bg-primary/60" aria-hidden="true" />
-                      {s.name}
+                  {content.glance.deliverables.map((d) => (
+                    <li key={d} className="flex items-center gap-2.5">
+                      <span
+                        className="size-1 shrink-0 rounded-full bg-primary/60"
+                        aria-hidden="true"
+                      />
+                      {d}
                     </li>
                   ))}
                 </ul>
-                <div className="mt-7 flex flex-wrap gap-2">
-                  {pages.map((p) => (
-                    <Link
-                      key={p.slug}
-                      to="/services/$slug"
-                      params={{ slug: p.slug }}
-                      className="inline-flex items-center gap-1 rounded-full border border-border px-3 py-1.5 text-xs font-medium text-foreground transition-colors hover:border-primary hover:text-primary"
-                    >
-                      {p.name}
-                      <ArrowRight className="size-3" aria-hidden="true" />
-                    </Link>
-                  ))}
-                </div>
-              </article>
+                <span className="mt-7 inline-flex items-center gap-1.5 text-sm font-medium text-primary">
+                  Explore {p.name.toLowerCase()}
+                  <ArrowRight
+                    className="size-4 transition-transform duration-300 group-hover:translate-x-0.5"
+                    aria-hidden="true"
+                  />
+                </span>
+              </Link>
             </Reveal>
           );
         })}
       </div>
+
+      <Reveal delay={200} className="mt-12">
+        <h3 className="text-sm font-medium text-muted-foreground">More services</h3>
+        <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {more.map((p) => (
+            <li key={p.slug}>
+              <Link
+                to="/services/$slug"
+                params={{ slug: p.slug }}
+                className="group flex h-full items-start justify-between gap-3 rounded-xl border border-border px-4 py-3.5 transition-colors hover:border-primary"
+              >
+                <span>
+                  <span className="block text-sm font-medium text-foreground transition-colors group-hover:text-primary">
+                    {p.name}
+                  </span>
+                  <span className="mt-0.5 block text-xs text-muted-foreground">{p.blurb}</span>
+                </span>
+                <ArrowRight
+                  className="mt-0.5 size-3.5 shrink-0 text-muted-foreground transition-transform duration-300 group-hover:translate-x-0.5 group-hover:text-primary"
+                  aria-hidden="true"
+                />
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </Reveal>
     </section>
   );
 }

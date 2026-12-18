@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { useId, useRef, useState, type KeyboardEvent } from "react";
-import { ArrowRight, Check, Rocket, Building2, Bot, Users, Handshake } from "lucide-react";
+import { ArrowRight, Check, Rocket, Building2, Globe, Bot, Users, Handshake } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { trackCta } from "@/lib/analytics";
 import type { ServiceSlug } from "@/content/site";
@@ -18,6 +18,21 @@ type Journey = {
 };
 
 const journeys: Journey[] = [
+  {
+    id: "website",
+    Icon: Globe,
+    label: "A new website for my business",
+    title: "A website that brings in enquiries",
+    copy: "A fast, clear business website or landing page that presents what you offer, works on every phone and makes it easy for visitors to contact you, book or buy.",
+    points: [
+      "Pages and copy planned around your goals",
+      "A content editor so your team can update it",
+      "SEO, analytics and hosting set up from day one",
+    ],
+    model: "Usually a fixed-scope project with milestones",
+    cta: "Discuss your website",
+    slug: "website-development",
+  },
   {
     id: "mvp",
     Icon: Rocket,

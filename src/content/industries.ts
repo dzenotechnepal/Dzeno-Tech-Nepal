@@ -103,7 +103,7 @@ export const industries: Industry[] = [
       "AI-powered product search and recommendations",
       "Support automation for order and returns questions",
     ],
-    services: ["custom-software-development", "ai-automation", "devops-cloud-engineering"],
+    services: ["ecommerce-development", "website-development", "digital-marketing-seo"],
   },
   {
     id: "hospitality-travel",
@@ -121,7 +121,7 @@ export const industries: Industry[] = [
       "Subscription billing for multi-venue or multi-tenant platforms",
       "Social publishing and analytics from one dashboard",
     ],
-    services: ["saas-development", "custom-software-development", "devops-cloud-engineering"],
+    services: ["website-development", "saas-development", "mobile-app-development"],
   },
   {
     id: "logistics",
@@ -157,7 +157,7 @@ export const industries: Industry[] = [
       "Workflow automation across CRM, email and files",
       "White-label engineering for agencies",
     ],
-    services: ["ai-automation", "dedicated-development-teams", "custom-software-development"],
+    services: ["website-development", "custom-software-development", "ai-automation"],
   },
   {
     id: "operations",

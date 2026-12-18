@@ -12,9 +12,9 @@ import { cn } from "@/lib/utils";
 export const Route = createFileRoute("/services/")({
   head: () => ({
     ...seo({
-      title: "Software Development, AI and Engineering Services | Dzeno Tech Nepal",
+      title: "Website, Software and Mobile App Development Services | Dzeno Tech Nepal",
       description:
-        "Custom software and SaaS development, AI applications and automation, dedicated developers, DevOps and technical consulting for startups and growing businesses worldwide.",
+        "Website development, custom software and mobile apps, plus e-commerce, IT consultancy, cloud, digital marketing and SEO, and AI automation for startups and growing businesses worldwide.",
       path: "/services",
     }),
     scripts: [
@@ -48,8 +48,8 @@ function Services() {
           />
         }
         eyebrow="Services"
-        title="Engineering services for products, AI and growing teams"
-        subtitle="Build a new product, automate operations with AI, or extend your team with senior engineers. Every engagement is led by experienced engineers and delivered through a structured, transparent process."
+        title="Websites, software and mobile apps, built to last"
+        subtitle="We lead with website development, custom software and mobile apps, supported by e-commerce, IT consultancy, digital marketing and AI automation. Every engagement is led by experienced engineers and delivered through a clear, transparent process."
       >
         <ul className="flex flex-wrap gap-3">
           {serviceCategories.map((c) => {

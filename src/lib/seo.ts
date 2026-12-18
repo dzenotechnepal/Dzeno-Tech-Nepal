@@ -108,8 +108,8 @@ export function organizationJsonLd() {
         image: DEFAULT_OG_IMAGE,
         slogan: company.tagline,
         description:
-          "Software engineering and AI automation partner building custom software, SaaS products, mobile apps and dedicated development teams for startups and growing businesses worldwide.",
-        email: company.email,
+          "Website, custom software and mobile app development company. We also build e-commerce stores and provide IT consultancy, digital marketing and SEO, and AI automation for startups and growing businesses worldwide.",
+        email: company.infoEmail,
         telephone: company.phone,
         address: {
           "@type": "PostalAddress",
@@ -128,7 +128,7 @@ export function organizationJsonLd() {
         contactPoint: {
           "@type": "ContactPoint",
           contactType: "sales",
-          email: company.email,
+          email: company.infoEmail,
           telephone: company.phone,
           availableLanguage: ["English", "Nepali"],
         },

@@ -15,7 +15,7 @@ export const Route = createFileRoute("/contact")({
     typeof search["service"] === "string" ? { service: search["service"] } : {},
   head: () => ({
     ...seo({
-      title: "Contact Dzeno Tech Nepal — Discuss Your Software or AI Project",
+      title: "Contact Dzeno Tech Nepal — Discuss Your Website, Software or App Project",
       description:
         "Tell us about your software, SaaS, AI automation or mobile app project. An engineer will review it and reply within one business day with next steps.",
       path: "/contact",
@@ -132,13 +132,18 @@ function Contact() {
                 </h2>
                 <ul className="mt-5 space-y-4 text-sm">
                   <ContactRow Icon={Mail} label="Email">
-                    <a
-                      href={`mailto:${company.email}`}
-                      onClick={() => trackEvent("email_click", { location: "contact" })}
-                      className="break-all text-foreground transition-colors hover:text-primary"
-                    >
-                      {company.email}
-                    </a>
+                    <span className="flex flex-col gap-1">
+                      {[company.infoEmail, company.email].map((address) => (
+                        <a
+                          key={address}
+                          href={`mailto:${address}`}
+                          onClick={() => trackEvent("email_click", { location: "contact" })}
+                          className="break-all text-foreground transition-colors hover:text-primary"
+                        >
+                          {address}
+                        </a>
+                      ))}
+                    </span>
                   </ContactRow>
                   <ContactRow Icon={Phone} label="Phone">
                     <a

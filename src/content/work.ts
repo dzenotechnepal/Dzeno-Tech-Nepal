@@ -145,7 +145,7 @@ export const projects: Project[] = [
     outcome:
       "A live travel website and in-house admin platform that lets the agency publish tours, handle enquiries and manage social media from one place.",
     mock: "travel",
-    service: "custom-software-development",
+    service: "website-development",
   },
   {
     id: "ai-support-assistant",
