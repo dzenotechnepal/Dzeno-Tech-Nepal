@@ -109,7 +109,7 @@ export function organizationJsonLd() {
         slogan: company.tagline,
         description:
           "Website, custom software and mobile app development company. We also build e-commerce stores and provide IT consultancy, digital marketing and SEO, and AI automation for startups and growing businesses worldwide.",
-        email: company.email,
+        email: company.infoEmail,
         telephone: company.phone,
         address: {
           "@type": "PostalAddress",
@@ -128,7 +128,7 @@ export function organizationJsonLd() {
         contactPoint: {
           "@type": "ContactPoint",
           contactType: "sales",
-          email: company.email,
+          email: company.infoEmail,
           telephone: company.phone,
           availableLanguage: ["English", "Nepali"],
         },

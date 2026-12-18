@@ -17,6 +17,8 @@ export const company = {
   name: "Dzeno Tech Nepal",
   legalName: "Dzeno Tech Nepal Pvt. Ltd.",
   tagline: "Your technology partner. From idea to production.",
+  /** General enquiries on the company domain */
+  infoEmail: "info@dzenotechnepal.com.np",
   email: "dzenotechnepal77@gmail.com",
   phone: "+977 974-4621447",
   phoneHref: "tel:+9779744621447",
